@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EliteMan | Premium Men's Luxury Fashion</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        gold: {
+                            50: '#fdfbf7',
+                            100: '#fbf7ed',
+                            400: '#d4af37', // Classic Metallic Gold
+                            500: '#aa7c11', // Deep Luxury Gold
+                            600: '#8a6208',
+                        },
+                        luxuryBlack: '#0a0a0a',
+                        luxuryGray: '#1a1a1a',
+                    },
+                    fontFamily: {
+                        serif: ['Cormorant Garamond', 'serif'],
+                        sans: ['Montserrat', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body {
+            background-color: #0a0a0a;
+            color: #ffffff;
+            font-family: 'Montserrat', sans-serif;
+        }
+        .luxury-heading {
+            font-family: 'Cormorant Garamond', serif;
+        }
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #0a0a0a; }
+        ::-webkit-scrollbar-thumb { background: #d4af37; border-radius: 3px; }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between overflow-x-hidden">
+
+    <header class="sticky top-0 z-50 bg-luxuryBlack/95 border-b border-white/10 backdrop-blur-md">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+            <a href="#" onclick="switchView('home')" class="luxury-heading text-3xl font-bold tracking-widest text-white hover:text-gold-400 transition">
+                ELITE<span class="text-gold-400">MAN</span>
+            </a>
+
+            <nav class="hidden md:flex space-x-8 text-xs font-medium tracking-widest uppercase">
+                <a href="#" onclick="switchView('home')" class="nav-link text-gold-400 hover:text-gold-400 transition">Home</a>
+                <a href="#" onclick="switchView('shop')" class="nav-link text-gray-300 hover:text-gold-400 transition">Shop</a>
+                <a href="#" onclick="switchView('shop')" class="nav-link text-gray-300 hover:text-gold-400 transition">Categories</a>
+                <a href="#" onclick="switchView('shop')" class="nav-link text-gray-300 hover:text-gold-400 transition">New Arrivals</a>
+                <a href="#" onclick="alert('EliteMan Atelier: Crafting premium men\'s luxury apparel since 2012.')" class="nav-link text-gray-300 hover:text-gold-400 transition">About Us</a>
+            </nav>
+
+            <div class="flex items-center space-x-6">
+                <div class="relative hidden lg:block">
+                    <input type="text" placeholder="Search Collection..." class="bg-luxuryGray border border-white/10 text-xs px-4 py-2 pr-8 rounded-none text-white focus:outline-none focus:border-gold-400 w-48 transition-all duration-300 focus:w-64">
+                    <i class="fas fa-search absolute right-3 top-2.5 text-gray-400 text-xs"></i>
+                </div>
+                <button onclick="switchView('profile')" class="text-gray-300 hover:text-gold-400 transition text-lg relative group">
+                    <i class="far fa-user"></i>
+                    <span class="absolute -bottom-8 left-1/2 -translate-x-1/2 bg-gold-400 text-black text-[10px] font-bold px-1.5 py-0.5 rounded opacity-0 group-hover:opacity-100 transition whitespace-nowrap">Account</span>
+                </button>
+                <button onclick="alert('Wishlist (0 Items)')" class="text-gray-300 hover:text-gold-400 transition text-lg relative">
+                    <i class="far fa-heart"></i>
+                </button>
+                <button onclick="switchView('cart')" class="text-gray-300 hover:text-gold-400 transition text-lg relative">
+                    <i class="fas fa-shopping-bag"></i>
+                    <span id="cart-count" class="absolute -top-2 -right-2 bg-gold-400 text-black font-bold text-[10px] w-4 h-4 rounded-full flex items-center justify-center">0</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main id="main-content" class="flex-grow">
+        
+        <section id="view-home" class="view-section">
+            <div class="relative h-[85vh] bg-cover bg-center flex items-center" style="background-image: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.85)), url('https://images.unsplash.com/photo-1490481651871-ab68de25d43d?q=80&w=2070&auto=format&fit=crop');">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full text-center md:text-left">
+                    <span class="text-gold-400 font-medium tracking-[0.3em] uppercase text-xs block mb-4 animate-fade-in">The Autumn/Winter Atelier</span>
+                    <h1 class="luxury-heading text-4xl sm:text-6xl lg:text-7xl font-light tracking-wide text-white max-w-3xl leading-tight mb-8">
+                        Elevate Your Style with <br><span class="font-semibold italic text-gold-400">Premium</span> Men's Fashion
+                    </h1>
+                    <div class="flex flex-col sm:flex-row justify-center md:justify-start gap-4">
+                        <button onclick="switchView('shop')" class="bg-gold-400 hover:bg-gold-500 text-black uppercase text-xs font-semibold tracking-widest px-8 py-4 transition duration-300">Shop Now</button>
+                        <button onclick="switchView('shop')" class="border border-white hover:border-gold-400 hover:text-gold-400 text-white uppercase text-xs font-semibold tracking-widest px-8 py-4 transition duration-300">Explore Collection</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
+                <div class="text-center mb-12">
+                    <h2 class="luxury-heading text-3xl font-light tracking-widest uppercase">Curated Collections</h2>
+                    <div class="w-16 h-[1px] bg-gold-400 mx-auto mt-4"></div>
+                </div>
+                <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-7 gap-4">
+                    <script>
+                        const categories = ['Suits', 'Shirts', 'T-Shirts', 'Jeans', 'Shoes', 'Watches', 'Accessories'];
+                        const catImages = [
+                            'https://images.unsplash.com/photo-1594938298603-c8148c4dae35?w=500',
+                            'https://images.unsplash.com/photo-1603252109303-2751441dd157?w=500',
+                            'https://images.unsplash.com/photo-1521572267360-ee0c2909d518?w=500',
+                            'https://images.unsplash.com/photo-1542272604-787c3835535d?w=500',
+                            'https://images.unsplash.com/photo-1539185441755-769473a23570?w=500',
+                            'https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?w=500',
+                            'https://images.unsplash.com/photo-1624378439575-d8705ad7ae80?w=500'
+                        ];
+                    </script>
+                    <div class="contents">
+                        </div>
+                </div>
+            </div>
+
+            <div class="bg-luxuryGray py-20">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="flex justify-between items-end mb-12">
+                        <div>
+                            <span class="text-gold-400 text-xs font-semibold tracking-widest uppercase">Just Dropped</span>
+                            <h2 class="luxury-heading text-3xl font-light tracking-wide uppercase mt-1">New Arrivals</h2>
+                        </div>
+                        <button onclick="switchView('shop')" class="text-xs tracking-widest uppercase text-gold-400 border-b border-gold-400 pb-1 hover:text-white hover:border-white transition">View All</button>
+                    </div>
+                    <div id="new-arrivals-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+                        </div>
+                </div>
+            </div>
+
+            <div class="py-20">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="text-center mb-16">
+                        <span class="text-gold-400 text-xs font-semibold tracking-widest uppercase">The Editorial Choice</span>
+                        <h2 class="luxury-heading text-3xl font-light tracking-widest uppercase mt-2">Best Sellers</h2>
+                        <div class="w-12 h-[1px] bg-gold-400 mx-auto mt-4"></div>
+                    </div>
+                    <div id="best-sellers-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+                        </div>
+                </div>
+            </div>
+
+            <div class="bg-luxuryGray border-y border-white/5 py-20">
+                <div class="max-w-4xl mx-auto px-4 text-center">
+                    <i class="fas fa-quote-left text-gold-400 text-3xl mb-6"></i>
+                    <p class="luxury-heading text-xl sm:text-2xl font-light italic text-gray-300 leading-relaxed mb-6">
+                        "The sartorial precision and quality of fabrics from EliteMan are completely unparalleled. Shopping here feels like entering a private showroom in Milan."
+                    </p>
+                    <span class="text-xs uppercase tracking-widest text-gold-400 font-semibold">— Marcus V., Verified Connoisseur</span>
+
+                    <div class="mt-24 max-w-md mx-auto">
+                        <h3 class="luxury-heading text-2xl tracking-wide font-light mb-2">JOIN THE ELITEMAN CLUB</h3>
+                        <p class="text-gray-400 text-xs mb-6">Subscribe to receive exclusive access to private sales, limited collections, and seasonal lookbooks.</p>
+                        <form onsubmit="alert('Thank you for subscribing to the inner circle.'); this.reset(); return false;" class="flex border border-white/20 focus-within:border-gold-400 transition">
+                            <input type="email" placeholder="Enter your email address" required class="bg-transparent px-4 py-3 text-xs w-full text-white focus:outline-none">
+                            <button type="submit" class="bg-white text-black px-6 text-xs uppercase font-bold tracking-widest hover:bg-gold-400 hover:text-black transition duration-300">Subscribe</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="view-shop" class="view-section hidden py-12">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex flex-col md:flex-row justify-between items-start md:items-center border-b border-white/10 pb-6 mb-8 gap-4">
+                    <div>
+                        <span class="text-xs text-gray-400 tracking-wider"><span class="cursor-pointer hover:text-white" onclick="switchView('home')">Home</span> / Shop</span>
+                        <h1 class="luxury-heading text-3xl font-light uppercase tracking-wide mt-1">All Collections</h1>
+                    </div>
+                    <div class="flex items-center gap-4 w-full md:w-auto justify-between">
+                        <span class="text-xs text-gray-400" id="product-count-display">Showing 8 premium pieces</span>
+                        <select id="sort-filter" onchange="applyFiltersAndSort()" class="bg-luxuryGray border border-white/10 text-xs text-white px-4 py-2 focus:outline-none focus:border-gold-400">
+                            <option value="popularity">Sort by: Popularity</option>
+                            <option value="newest">Sort by: Newest</option>
+                            <option value="price-low">Price: Low to High</option>
+                            <option value="price-high">Price: High to Low</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="flex flex-col lg:flex-row gap-8">
+                    <aside class="w-full lg:w-1/4 space-y-8 lg:sticky lg:top-28 h-fit">
+                        <div class="border-b border-white/10 pb-6">
+                            <h3 class="text-xs uppercase font-bold tracking-widest mb-4 text-gold-400">Categories</h3>
+                            <div class="space-y-2 text-xs text-gray-300" id="category-filter-group">
+                                <label class="flex items-center gap-2 cursor-pointer hover:text-white"><input type="checkbox" value="Suits" class="accent-gold-400"> Suits</label><br>
+                                <label class="flex items-center gap-2 cursor-pointer hover:text-white"><input type="checkbox" value="Shirts" class="accent-gold-400"> Shirts</label><br>
+                                <label class="flex items-center gap-2 cursor-pointer hover:text-white"><input type="checkbox" value="Watches" class="accent-gold-400"> Watches</label><br>
+                                <label class="flex items-center gap-2 cursor-pointer hover:text-white"><input type="checkbox" value="Shoes" class="accent-gold-400"> Shoes</label>
+                            </div>
+                        </div>
+                        <div class="border-b border-white/10 pb-6">
+                            <h3 class="text-xs uppercase font-bold tracking-widest mb-4 text-gold-400">Price Range</h3>
+                            <input type="range" id="price-range" min="50" max="1500" value="1500" oninput="document.getElementById('price-val').innerText = this.value" onchange="applyFiltersAndSort()" class="w-full accent-gold-400 bg-gray-700">
+                            <div class="flex justify-between text-xs text-gray-400 mt-2">
+                                <span>$50</span>
+                                <span>Max: $<span id="price-val">1500</span></span>
+                            </div>
+                        </div>
+                        <div>
+                            <h3 class="text-xs uppercase font-bold tracking-widest mb-4 text-gold-400">Palette</h3>
+                            <div class="flex gap-2">
+                                <button onclick="filterColor('Black')" class="w-6 h-6 rounded-full bg-black border border-white/40 focus:ring-2 focus:ring-gold-400" title="Black"></button>
+                                <button onclick="filterColor('White')" class="w-6 h-6 rounded-full bg-white border border-black focus:ring-2 focus:ring-gold-400" title="White"></button>
+                                <button onclick="filterColor('Gold')" class="w-6 h-6 rounded-full bg-amber-600 focus:ring-2 focus:ring-gold-400" title="Gold/Tan"></button>
+                                <button onclick="filterColor('Reset')" class="text-[10px] uppercase tracking-tighter text-gray-400 underline">Clear</button>
+                            </div>
+                        </div>
+                    </aside>
+
+                    <div class="w-full lg:w-3/4">
+                        <div id="shop-products-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+                            </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="view-details" class="view-section hidden py-16">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <button onclick="switchView('shop')" class="text-xs text-gray-400 hover:text-gold-400 tracking-wider mb-8 uppercase"><i class="fas fa-arrow-left mr-2"></i> Return to Catalog</button>
+                
+                <div id="details-root" class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+                    </div>
+
+                <div class="mt-24 border-t border-white/10 pt-16">
+                    <h3 class="luxury-heading text-2xl tracking-widest uppercase text-center mb-12">Complete The Silhouette</h3>
+                    <div id="related-products-grid" class="grid grid-cols-1 sm:grid-cols-4 gap-8"></div>
+                </div>
+            </div>
+        </section>
+
+        <section id="view-cart" class="view-section hidden py-16">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <h1 class="luxury-heading text-3xl font-light uppercase tracking-widest text-center mb-12">Your Atelier Selection</h1>
+                
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-12 items-start">
+                    <div id="cart-items-container" class="lg:col-span-2 space-y-6">
+                        </div>
+
+                    <div class="bg-luxuryGray border border-white/10 p-8 space-y-6">
+                        <h3 class="text-xs uppercase font-bold tracking-widest text-gold-400 border-b border-white/10 pb-4">Order Summary</h3>
+                        <div class="space-y-3 text-xs text-gray-300">
+                            <div class="flex justify-between"><span>Subtotal</span><span id="summary-subtotal">$0.00</span></div>
+                            <div class="flex justify-between"><span>Estimated Luxury Shipping</span><span class="text-gold-400">Complimentary</span></div>
+                            <div class="flex justify-between"><span>Vat / Luxury Tax (15%)</span><span id="summary-tax">$0.00</span></div>
+                            <div class="border-t border-white/10 pt-4 flex justify-between text-sm font-semibold text-white">
+                                <span>Estimated Total</span><span id="summary-total" class="text-gold-400">$0.00</span>
+                            </div>
+                        </div>
+
+                        <div id="checkout-form-block" class="pt-4 border-t border-white/10 space-y-4">
+                            <h4 class="text-[11px] uppercase font-bold tracking-widest text-white">Shipping & Secure Escrow</h4>
+                            <input type="text" placeholder="Full Delivery Name" required class="w-full bg-luxuryBlack border border-white/10 px-3 py-2 text-xs focus:outline-none focus:border-gold-400 text-white">
+                            <input type="text" placeholder="Destination Address Suite/Street" required class="w-full bg-luxuryBlack border border-white/10 px-3 py-2 text-xs focus:outline-none focus:border-gold-400 text-white">
+                            
+                            <h4 class="text-[11px] uppercase font-bold tracking-widest text-white pt-2">Payment Method</h4>
+                            <div class="grid grid-cols-2 gap-2 text-[10px] text-gray-300">
+                                <label class="border border-white/10 p-2 flex items-center gap-2 cursor-pointer hover:border-gold-400"><input type="radio" name="payment" checked class="accent-gold-400"> Credit Card</label>
+                                <label class="border border-white/10 p-2 flex items-center gap-2 cursor-pointer hover:border-gold-400"><input type="radio" name="payment" class="accent-gold-400"> Premium UPI</label>
+                                <label class="border border-white/10 p-2 flex items-center gap-2 cursor-pointer hover:border-gold-400"><input type="radio" name="payment" class="accent-gold-400"> PayPal Elite</label>
+                                <label class="border border-white/10 p-2 flex items-center gap-2 cursor-pointer hover:border-gold-400"><input type="radio" name="payment" class="accent-gold-400"> COD Escrow</label>
+                            </div>
+
+                            <button onclick="processOrderCheckout()" class="w-full bg-gold-400 hover:bg-gold-500 text-black text-xs font-bold uppercase tracking-widest py-4 transition duration-300 mt-2">Place Secure Luxury Order</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="view-profile" class="view-section hidden py-16">
+            <div class="max-w-4xl mx-auto px-4">
+                <div class="bg-luxuryGray border border-white/10 p-8 md:p-12">
+                    <div class="flex flex-col md:flex-row justify-between items-start md:items-center border-b border-white/10 pb-8 mb-8 gap-4">
+                        <div>
+                            <span class="text-gold-400 text-xs tracking-widest uppercase font-semibold">Welcome Back</span>
+                            <h1 class="luxury-heading text-3xl font-light tracking-wide uppercase text-white mt-1">Lord Charles Sterling</h1>
+                        </div>
+                        <button onclick="alert('Profile configurations successfully exported.')" class="border border-white/20 text-xs px-4 py-2 hover:border-gold-400 hover:text-gold-400 transition">Edit Account Settings</button>
+                    </div>
+
+                    <div>
+                        <h3 class="text-xs uppercase font-bold tracking-widest text-gold-400 mb-4">Private Vault Order History</h3>
+                        <div class="space-y-4">
+                            <div class="border border-white/5 bg-luxuryBlack p-4 flex flex-col sm:flex-row justify-between text-xs gap-2">
+                                <div>
+                                    <p class="font-medium text-white tracking-wide">Order reference: <span class="text-gold-400 font-mono">#EM-90821-2026</span></p>
+                                    <p class="text-gray-400 text-[11px] mt-1">Dispatched: March 14, 2026 via Elite Priority Courier</p>
+                                </div>
+                                <div class="sm:text-right">
+                                    <p class="text-white font-medium">$1,240.00</p>
+                                    <span class="text-[10px] bg-emerald-950 text-emerald-400 border border-emerald-500/20 px-2 py-0.5 mt-1 inline-block uppercase tracking-wider font-bold">Delivered Vault Secure</span>
+                                </div>
+                            </div>
+                            <div class="border border-white/5 bg-luxuryBlack p-4 flex flex-col sm:flex-row justify-between text-xs gap-2">
+                                <div>
+                                    <p class="font-medium text-white tracking-wide">Order reference: <span class="text-gold-400 font-mono">#EM-87612-2025</span></p>
+                                    <p class="text-gray-400 text-[11px] mt-1">Dispatched: November 2, 2025</p>
+                                </div>
+                                <div class="sm:text-right">
+                                    <p class="text-white font-medium">$680.00</p>
+                                    <span class="text-[10px] bg-emerald-950 text-emerald-400 border border-emerald-500/20 px-2 py-0.5 mt-1 inline-block uppercase tracking-wider font-bold">Delivered Vault Secure</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="bg-luxuryBlack border-t border-white/10 pt-16 pb-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-4 gap-12 mb-12">
+            <div>
+                <h3 class="luxury-heading text-2xl font-bold tracking-widest text-white mb-4">ELITE<span class="text-gold-400">MAN</span></h3>
+                <p class="text-gray-400 text-xs leading-relaxed max-w-xs">An architectural approach to premium men's luxury fashion. Redefining modern timeless dress silhouettes for global icons.</p>
+                <div class="flex space-x-4 mt-6 text-gray-400 text-sm">
+                    <a href="#" class="hover:text-gold-400 transition"><i class="fab fa-instagram"></i></a>
+                    <a href="#" class="hover:text-gold-400 transition"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" class="hover:text-gold-400 transition"><i class="fab fa-twitter"></i></a>
+                    <a href="#" class="hover:text-gold-400 transition"><i class="fab fa-pinterest-p"></i></a>
+                </div>
+            </div>
+            <div>
+                <h4 class="text-xs uppercase font-bold tracking-widest text-gold-400 mb-4">Bespoke Services</h4>
+                <ul class="space-y-2 text-xs text-gray-400">
+                    <li><a href="#" class="hover:text-white transition">Private Atelier Bookings</a></li>
+                    <li><a href="#" class="hover:text-white transition">Made-to-Measure Suit System</a></li>
+                    <li><a href="#" class="hover:text-white transition">Corporate Stylist Consults</a></li>
+                    <li><a href="#" class="hover:text-white transition">Garment Preservation Care</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="text-xs uppercase font-bold tracking-widest text-gold-400 mb-4">Client Support Concierge</h4>
+                <ul class="space-y-2 text-xs text-gray-400">
+                    <li><a href="#" class="hover:text-white transition">Track White-Glove Shipment</a></li>
+                    <li><a href="#" class="hover:text-white transition">Complimentary Returns Policy</a></li>
+                    <li><a href="#" class="hover:text-white transition">Luxury Authentication Security</a></li>
+                    <li><a href="#" class="hover:text-white transition">Atelier FAQs Portfolio</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="text-xs uppercase font-bold tracking-widest text-gold-400 mb-4">The Maison Headquarters</h4>
+                <p class="text-xs text-gray-400 leading-relaxed">
+                    Via Monte Napoleone, 8<br>
+                    20121 Milano MI, Italy<br><br>
+                    <span class="text-white font-medium">Concierge Line:</span> +39 02 7600 0000<br>
+                    <span class="text-white font-medium">Email desk:</span> concierge@eliteman.luxury
+                </p>
+            </div>
+        </div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 border-t border-white/5 pt-6 text-center text-[11px] text-gray-500 tracking-wider">
+            &copy; 2026 ELITEMAN Maison S.p.A. All Rights Reserved. Crafted with pure exclusivity.
+        </div>
+    </footer>
+
+    <script>
+        // MASTER DUMMY INVENTORY DATA REPOSITORY
+        const productsMaster = [
+            { id: 1, name: 'Sartorial Charcoal Double-Breasted Suit', price: 1250, rating: 4.9, image: 'https://images.unsplash.com/photo-1594938298603-c8148c4dae35?w=600', category: 'Suits', tag: 'New Arrival', color: 'Black', desc: 'Expertly structured from premium super-140s Italian virgin wool, this jacket is structured with bold peaked lapels and sleek horn buttons for maximum presence.' },
+            { id: 2, name: 'Atelier Egyptian Cotton Dress Shirt', price: 280, rating: 4.8, image: 'https://images.unsplash.com/photo-1603252109303-2751441dd157?w=600', category: 'Shirts', tag: 'Best Seller', color: 'White', desc: 'Woven with extra-long staple Egyptian Giza cotton thread, offering a crisp texture combined with breathable performance for high-level wear.' },
+            { id: 3, name: 'Chronograph Black Onyx Gold Watch', price: 1450, rating: 5.0, image: 'https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?w=600', category: 'Watches', tag: 'Limited Exclusive', color: 'Gold', desc: 'Crafted with sapphire crystal housing and a polished 18k gold outer rim, paired with structured black Italian alligator leather bands.' },
+            { id: 4, name: 'Handcrafted Heritage Oxford Calf Leather Shoes', price: 490, rating: 4.9, image: 'https://images.unsplash.com/photo-1539185441755-769473a23570?w=600', category: 'Shoes', tag: 'Best Seller', color: 'Gold', desc: 'Handcrafted utilizing ancestral Goodyear-welted construction methods, with hand-painted burnished fine French calf leather skins.' },
+            { id: 5, name: 'Premium Heavy-Knit Luxury Pima Tee', price: 110, rating: 4.6, image: 'https://images.unsplash.com/photo-1521572267360-ee0c2909d518?w=600', category: 'T-Shirts', tag: 'New Arrival', color: 'White', desc: 'Interlock structured 280GSM organic pima cotton blend that retains crisp lines through deep cycles of care.' },
+            { id: 6, name: 'Architectural Black Selvedge Slim-Fit Jeans', price: 340, rating: 4.7, image: 'https://images.unsplash.com/photo-1542272604-787c3835535d?w=600', category: 'Jeans', tag: 'New Arrival', color: 'Black', desc: 'Premium raw indigo dyed luxury selvedge Japanese denim woven flawlessly on specialized shuttle loom platforms.' },
+            { id: 7, name: 'Atelier Obsidian Silk Essential Necktie', price: 180, rating: 4.8, image: 'https://images.unsplash.com/photo-1624378439575-d8705ad7ae80?w=600', category: 'Accessories', tag: 'Best Seller', color: 'Black', desc: 'Woven completely in Como, Italy from 100% pure premium raw mulberry silk fibres.' },
+            { id: 8, name: 'Cashmere Monogram Tailored Overcoat', price: 1390, rating: 5.0, image: 'https://images.unsplash.com/photo-1544923246-77307dd654cb?w=600', category: 'Suits', tag: 'Limited Exclusive', color: 'Black', desc: 'Sumptuously insulated pure Mongolian cashmere layout ensuring dynamic defense against dropping temperatures.' }
+        ];
+
+        let cart = [];
+        let selectedProduct = productsMaster[0];
+        let currentSelectedColorFilter = 'Reset';
+
+        // CLIENT SINGLE PAGE REACTION ENGINE
+        function switchView(viewName) {
+            document.querySelectorAll('.view-section').forEach(section => section.classList.add('hidden'));
+            document.getElementById(`view-${viewName}`).classList.remove('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            
+            // Sync navigation active links look style
+            document.querySelectorAll('.nav-link').forEach(link => {
+                if(link.innerText.toLowerCase() === viewName) {
+                    link.classList.add('text-gold-400');
+                } else {
+                    link.classList.remove('text-gold-400');
+                }
+            });
+        }
+
+        // INITIAL DATA MOUNT INJECTION
+        window.addEventListener('DOMContentLoaded', () => {
+            renderHomepageCategories();
+            renderProductGrid('new-arrivals-grid', productsMaster.filter(p => p.tag === 'New Arrival'));
+            renderProductGrid('best-sellers-grid', productsMaster.filter(p => p.tag === 'Best Seller'));
+            applyFiltersAndSort(); // Mount initial shop layout allocation
+        });
+
+        function renderHomepageCategories() {
+            const container = document.querySelector('.max-w-7xl .grid-cols-2');
+            if(!container) return;
+            container.innerHTML = categories.map((cat, index) => `
+                <div onclick="switchView('shop')" class="group relative h-48 overflow-hidden cursor-pointer border border-white/5">
+                    <img src="${catImages[index]}" alt="${cat}" class="w-full h-full object-cover transition duration-700 group-hover:scale-110 object-top">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black via-black/20 to-transparent flex items-end justify-center pb-4">
+                        <span class="text-[11px] font-bold uppercase tracking-widest text-white group-hover:text-gold-400 transition">${cat}</span>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function renderProductGrid(elementId, itemsList) {
+            const grid = document.getElementById(elementId);
+            if(!grid) return;
+            grid.innerHTML = itemsList.map(p => `
+                <div class="group relative flex flex-col justify-between border border-white/5 bg-luxuryBlack p-3 transition duration-300 hover:border-white/20">
+                    <div class="relative overflow-hidden h-80 w-full bg-luxuryGray cursor-pointer" onclick="openDetailsView(${p.id})">
+                        <img src="${p.image}" alt="${p.name}" class="w-full h-full object-cover object-top transition duration-700 group-hover:scale-105">
+                        ${p.tag ? `<span class="absolute top-3 left-3 bg-white text-black font-semibold text-[9px] tracking-widest uppercase px-2.5 py-1 z-10">${p.tag}</span>` : ''}
+                        <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition duration-300 flex items-center justify-center gap-4">
+                            <button class="bg-white text-black p-3 hover:bg-gold-400 transition duration-200" title="Quick View"><i class="fas fa-eye"></i></button>
+                        </div>
+                    </div>
+                    <div class="mt-4 flex-grow flex flex-col justify-between">
+                        <div>
+                            <div class="flex justify-between items-center text-gray-400 text-[10px] uppercase tracking-widest mb-1">
+                                <span>${p.category}</span>
+                                <span class="text-gold-400"><i class="fas fa-star text-[9px] mr-1"></i>${p.rating}</span>
+                            </div>
+                            <h3 class="luxury-heading text-sm text-gray-200 hover:text-gold-400 cursor-pointer transition line-clamp-1 font-medium" onclick="openDetailsView(${p.id})">${p.name}</h3>
+                        </div>
+                        <div class="mt-4 flex items-center justify-between border-t border-white/5 pt-3">
+                            <span class="text-sm font-semibold tracking-wide text-white">$${p.price.toFixed(2)}</span>
+                            <button onclick="addToCartAction(${p.id})" class="text-[10px] uppercase tracking-widest text-gold-400 font-bold hover:text-white transition"><i class="fas fa-plus mr-1"></i> Add To Bag</button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // DYNAMIC FILTER SYSTEM SPECIFICATION
+        function applyFiltersAndSort() {
+            let matches = [...productsMaster];
+            
+            // Category Checkbox Filters
+            const selectedCheckedCategories = Array.from(document.querySelectorAll('#category-filter-group input:checked')).map(el => el.value);
+            if(selectedCheckedCategories.length > 0) {
+                matches = matches.filter(p => selectedCheckedCategories.includes(p.category));
+            }
+
+            // Price range filter track
+            const maxPriceVal = parseFloat(document.getElementById('price-range').value);
+            matches = matches.filter(p => p.price <= maxPriceVal);
+
+            // Palette Tone Filter
+            if(currentSelectedColorFilter !== 'Reset') {
+                matches = matches.filter(p => p.color === currentSelectedColorFilter);
+            }
+
+            // Sorting algorithm
+            const sortMode = document.getElementById('sort-filter').value;
+            if(sortMode === 'price-low') matches.sort((a,b) => a.price - b.price);
+            if(sortMode === 'price-high') matches.sort((a,b) => b.price - a.price);
+            if(sortMode === 'newest') matches.sort((a,b) => b.id - a.id); // higher IDs denote newer items
+
+            document.getElementById('product-count-display').innerText = `Showing ${matches.length} premium execution shapes`;
+            renderProductGrid('shop-products-grid', matches);
+        }
+
+        function filterColor(colorName) {
+            currentSelectedColorFilter = colorName;
+            applyFiltersAndSort();
+        }
+
+        // VIEW DESIGN TRANSITION FOR ATELIER DETAILS
+        function openDetailsView(id) {
+            selectedProduct = productsMaster.find(p => p.id === id);
+            const root = document.getElementById('details-root');
+            
+            root.innerHTML = `
+                <div class="space-y-4">
+                    <div class="relative overflow-hidden bg-luxuryGray h-[550px] group border border-white/10">
+                        <img id="master-zoom-img" src="${selectedProduct.image}" alt="Master Visual" class="w-full h-full object-cover object-top transition-transform duration-500 transform scale-100 hover:scale-125 cursor-zoom-in">
+                    </div>
+                    <div class="grid grid-cols-3 gap-4">
+                        <img src="${selectedProduct.image}" class="h-24 w-full object-cover cursor-pointer border border-gold-400 object-top" onclick="document.getElementById('master-zoom-img').src=this.src">
+                        <img src="https://images.unsplash.com/photo-1507679799987-c73779587ccf?w=500" class="h-24 w-full object-cover opacity-60 hover:opacity-100 cursor-pointer object-top" onclick="document.getElementById('master-zoom-img').src=this.src">
+                        <img src="https://images.unsplash.com/photo-1492562080023-ab3db95bfbce?w=500" class="h-24 w-full object-cover opacity-60 hover:opacity-100 cursor-pointer object-top" onclick="document.getElementById('master-zoom-img').src=this.src">
+                    </div>
+                </div>
+
+                <div class="flex flex-col justify-between">
+                    <div>
+                        <span class="text-xs font-semibold text-gold-400 tracking-[0.2em] uppercase">${selectedProduct.category} Atelier</span>
+                        <h1 class="luxury-heading text-3xl sm:text-4xl font-light text-white tracking-wide mt-2 mb-4">${selectedProduct.name}</h1>
+                        
+                        <div class="flex items-center gap-4 mb-6">
+                            <span class="text-2xl text-white font-medium tracking-wide">$${selectedProduct.price.toFixed(2)}</span>
+                            <div class="w-[1px] h-4 bg-white/20"></div>
+                            <div class="text-xs text-amber-400 flex items-center gap-1">
+                                <i class="fas fa-star"></i> <span class="text-white font-medium">${selectedProduct.rating} Verified Ratings</span>
+                            </div>
+                        </div>
+
+                        <p class="text-xs text-gray-300 leading-relaxed tracking-wide mb-8 border-t border-white/5 pt-6">${selectedProduct.desc}</p>
+
+                        <div class="mb-6">
+                            <div class="flex justify-between text-xs font-bold tracking-widest uppercase mb-3">
+                                <span>Select Size (EU)</span>
+                                <span class="text-gold-400 underline cursor-pointer normal-case tracking-normal text-[11px]">Size Portfolio Matrix</span>
+                            </div>
+                            <div class="flex gap-2">
+                                ${['48R', '50R', '52R', '54R'].map(s => `<button onclick="selectSizeHandler(this)" class="border border-white/20 hover:border-gold-400 text-xs text-white w-12 h-10 transition focus:bg-white focus:text-black focus:border-white">${s}</button>`).join('')}
+                            </div>
+                        </div>
+
+                        <div class="mb-8">
+                            <span class="text-xs font-bold tracking-widest uppercase block mb-3">Exclusivity Shadow Tone</span>
+                            <div class="flex items-center gap-2 text-xs text-gray-300">
+                                <span class="w-4 h-4 rounded-full bg-neutral-900 border border-white/20 inline-block"></span>
+                                <span>${selectedProduct.color} Signature Tint</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="border-t border-white/10 pt-6 space-y-4">
+                        <div class="flex gap-4">
+                            <button onclick="addToCartAction(${selectedProduct.id})" class="flex-grow bg-white hover:bg-gold-400 text-black text-xs font-bold uppercase tracking-widest py-4 transition duration-300">Add To Atelier Bag</button>
+                            <button onclick="instantBuyCheckout(${selectedProduct.id})" class="flex-grow bg-gold-400 hover:bg-gold-500 text-black text-xs font-bold uppercase tracking-widest py-4 transition duration-300">Instant Buy Now</button>
+                        </div>
+                        <p class="text-[10px] text-center text-gray-400"><i class="fas fa-shield-alt text-gold-400 mr-1"></i> Worldwide prioritized premium luxury freight protection guaranteed.</p>
+                    </div>
+                </div>
+            `;
+
+            // Populate Related Products Track
+            renderProductGrid('related-products-grid', productsMaster.filter(p => p.id !== selectedProduct.id).slice(0, 4));
+            switchView('details');
+        }
+
+        function selectSizeHandler(btn) {
+            btn.parentElement.querySelectorAll('button').forEach(b => b.classList.remove('bg-white', 'text-black'));
+            btn.classList.add('bg-white', 'text-black');
+        }
+
+        // FULL ATELIER CART SYSTEM IMPLEMENTATION
+        function addToCartAction(id) {
+            const item = productsMaster.find(p => p.id === id);
+            const found = cart.find(c => c.product.id === id);
+            if(found) {
+                found.qty++;
+            } else {
+                cart.push({ product: item, qty: 1 });
+            }
+            updateCartDisplayData();
+            alert(`${item.name} added safely to your collection bag.`);
+        }
+
+        function instantBuyCheckout(id) {
+            const item = productsMaster.find(p => p.id === id);
+            if(!cart.find(c => c.product.id === id)) {
+                cart.push({ product: item, qty: 1 });
+            }
+            updateCartDisplayData();
+            switchView('cart');
+        }
+
+        function changeQty(id, delta) {
+            const found = cart.find(c => c.product.id === id);
+            if(found) {
+                found.qty += delta;
+                if(found.qty <= 0) {
+                    cart = cart.filter(c => c.product.id !== id);
+                }
+                updateCartDisplayData();
+            }
+        }
+
+        function updateCartDisplayData() {
+            // Count validation badge calculation
+            const count = cart.reduce((acc, c) => acc + c.qty, 0);
+            document.getElementById('cart-count').innerText = count;
+
+            const container = document.getElementById('cart-items-container');
+            if(!container) return;
+
+            if(cart.length === 0) {
+                container.innerHTML = `
+                    <div class="text-center py-12 border border-white/5 bg-luxuryGray">
+                        <i class="fas fa-shopping-bag text-gray-600 text-4xl mb-4"></i>
+                        <p class="text-xs text-gray-400 tracking-wide uppercase">Your private collection container is empty.</p>
+                        <button onclick="switchView('shop')" class="mt-4 inline-block bg-white text-black font-bold text-xs uppercase tracking-widest px-6 py-3 hover:bg-gold-400 transition">Browse Catalog</button>
+                    </div>
+                `;
+                document.getElementById('summary-subtotal').innerText = "$0.00";
+                document.getElementById('summary-tax').innerText = "$0.00";
+                document.getElementById('summary-total').innerText = "$0.00";
+                return;
+            }
+
+            container.innerHTML = cart.map(c => `
+                <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between border border-white/5 bg-luxuryGray p-4 gap-4">
+                    <div class="flex items-center gap-4">
+                        <img src="${c.product.image}" class="w-20 h-24 object-cover object-top border border-white/10">
+                        <div>
+                            <h4 class="luxury-heading text-sm font-medium text-white">${c.product.name}</h4>
+                            <p class="text-xs text-gold-400 mt-0.5">$${c.product.price.toFixed(2)}</p>
+                            <span class="text-[10px] text-gray-400 uppercase mt-2 block">Standard Insured Suite</span>
+                        </div>
+                    </div>
+                    <div class="flex items-center justify-between sm:justify-end w-full sm:w-auto gap-8">
+                        <div class="flex items-center border border-white/20">
+                            <button onclick="changeQty(${c.product.id}, -1)" class="px-2.5 py-1 text-xs text-gray-400 hover:text-white">-</button>
+                            <span class="px-3 py-1 text-xs font-mono text-white">${c.qty}</span>
+                            <button onclick="changeQty(${c.product.id}, 1)" class="px-2.5 py-1 text-xs text-gray-400 hover:text-white">+</button>
+                        </div>
+                        <div class="text-right">
+                            <p class="text-xs font-semibold text-white">$${(c.product.price * c.qty).toFixed(2)}</p>
+                            <button onclick="changeQty(${c.product.id}, -${c.qty})" class="text-[10px] text-red-400 underline mt-1 uppercase tracking-tighter">Remove</button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+
+            // Calculations execution logic
+            const subtotal = cart.reduce((acc, c) => acc + (c.product.price * c.qty), 0);
+            const tax = subtotal * 0.15;
+            const total = subtotal + tax;
+
+            document.getElementById('summary-subtotal').innerText = `$${subtotal.toFixed(2)}`;
+            document.getElementById('summary-tax').innerText = `$${tax.toFixed(2)}`;
+            document.getElementById('summary-total').innerText = `$${total.toFixed(2)}`;
+        }
+
+        // FINAL TRANSACTION CHECKOUT FIREWALL ACTION
+        function processOrderCheckout() {
+            if(cart.length === 0) {
+                alert("Your vault collection cart is empty.");
+                return;
+            }
+            alert("🔒 Secure Escrow Verification Successful! Thank you for purchasing from the EliteMan Maison. Your priority luxury dispatch courier notification has been transmitted via secured wire.");
+            cart = [];
+            updateCartDisplayData();
+            switchView('profile');
+        }
+    </script>
+</body>
+</html>
